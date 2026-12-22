@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void nhapMang1D(float *a, int n) {
+    for (int i = 0; i < n; i++) {
+        printf("Nhap phan tu a[%d]: ", i);
+        scanf("%f", a + i); // Tương đương &a[i]
+    }
+}
+
+void inMang1D(const float *a, int n) {
+    printf("Mang vua nhap: ");
+    for (int i = 0; i < n; i++) {
+        printf("%.2f ", *(a + i)); // Tương đương a[i]
+    }
+    printf("\n");
+}
+
+int main() {
+    int n;
+    printf("Nhap so phan tu n: ");
+    scanf("%d", &n);
+
+    float *a = (float *)malloc(n * sizeof(float));
+    if (a == NULL) {
+        printf("Khong du bo nho!\n");
+        return 1;
+    }
+
+    nhapMang1D(a, n);
+    inMang1D(a, n);
+
+    free(a);
+    return 0;
+}
