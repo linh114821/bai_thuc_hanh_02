@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void nhapMang2D(float *a, int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("Nhap a[%d][%d]: ", i, j);
+            scanf("%f", a + i * cols + j);
+        }
+    }
+}
+
+void inMang2D(const float *a, int rows, int cols) {
+    printf("Ma tran vua nhap:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%8.2f ", *(a + i * cols + j));
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int rows, cols;
+    printf("Nhap so hang va so cot: ");
+    scanf("%d %d", &rows, &cols);
+
+    float *a = (float *)malloc(rows * cols * sizeof(float));
+    if (a == NULL) {
+        printf("Khong du bo nho!\n");
+        return 1;
+    }
+
+    nhapMang2D(a, rows, cols);
+    inMang2D(a, rows, cols);
+
+    free(a);
+    return 0;
+}
